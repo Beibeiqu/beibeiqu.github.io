@@ -1,763 +1,857 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="曲贝贝的个人主页。字节跳动 AI 产品经理，主要做内容安全平台和 Agent 相关产品，长期居住在上海。">
-  <meta name="theme-color" content="#f6f5ef">
-  <meta property="og:title" content="曲贝贝 — 字节跳动 AI 产品经理">
-  <meta property="og:description" content="字节跳动 AI 产品经理，主要做内容安全平台和 Agent 相关产品，长期居住在上海。">
-  <meta property="og:type" content="website">
-  <title>曲贝贝 — 字节跳动 AI 产品经理</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23163024'/%3E%3Ctext x='32' y='42' text-anchor='middle' fill='%23f6f5ef' font-family='Baskerville,Georgia,serif' font-size='28'%3EBQ%3C/text%3E%3C/svg%3E">
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #f6f5ef;
-      --paper-bright: #fbfaf6;
-      --surface: #ecece2;
-      --ink-strong: #0f251b;
-      --ink: #163024;
-      --accent: #234d3a;
-      --muted: #4a5f53;
-      --line: #d1d9cf;
-      --font-display: "Baskerville", "Iowan Old Style", "Palatino Linotype", "Palatino", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 2rem;
-    }
-
-    body {
-      margin: 0;
-      border-top: 3px solid var(--ink-strong);
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-display);
-      font-size: 17px;
-      line-height: 1.9;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-
-    html[lang="en"] body {
-      line-height: 1.76;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    a {
-      color: inherit;
-      text-underline-offset: 0.24em;
-      text-decoration-thickness: 1px;
-      text-decoration-color: rgba(35, 77, 58, 0.45);
-      transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, text-decoration-color 180ms ease;
-    }
-
-    a:hover {
-      color: var(--accent);
-      text-decoration-color: var(--accent);
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
-      border-radius: 3px;
-    }
-
-    button {
-      font: inherit;
-      color: inherit;
-    }
-
-    .shell {
-      max-width: 900px;
-      padding: 0 36px;
-      margin: 0 auto;
-    }
-
-    .skip {
-      position: absolute;
-      top: -80px;
-      left: 20px;
-      background: var(--ink-strong);
-      color: var(--bg);
-      padding: 8px 16px;
-      z-index: 10;
-      text-decoration: none;
-    }
-
-    .skip:focus {
-      top: 12px;
-    }
-
-    @keyframes editorialReveal {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    header,
-    .hero,
-    .intro,
-    section.content,
-    footer {
-      animation: editorialReveal 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .hero { animation-delay: 40ms; }
-    .intro { animation-delay: 100ms; }
-    #focus { animation-delay: 150ms; }
-    #experience { animation-delay: 200ms; }
-    footer { animation-delay: 240ms; }
-
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 28px 0 18px;
-      font-size: 0.9375rem;
-    }
-
-    .brand {
-      font-family: var(--font-display);
-      font-size: 1.0625rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      color: var(--ink-strong);
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    html[lang="en"] .brand {
-      letter-spacing: 0.01em;
-    }
-
-    .header-right {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .language {
-      display: flex;
-      gap: 4px;
-      align-items: center;
-      white-space: nowrap;
-    }
-
-    .language span {
-      color: var(--line);
-      font-size: 0.875rem;
-      user-select: none;
-    }
-
-    .language button {
-      padding: 0 6px;
-      border: 0;
-      background: none;
-      font-size: 0.875rem;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      line-height: 1.6;
-      min-width: 44px;
-      min-height: 44px;
-      transition: color 180ms ease;
-    }
-
-    .language button[aria-pressed="true"] {
-      color: var(--ink-strong);
-      font-weight: 600;
-      text-decoration: underline;
-      text-decoration-thickness: 1.5px;
-      text-underline-offset: 5px;
-    }
-
-    .language button[aria-pressed="false"] {
-      color: var(--muted);
-    }
-
-    .language button:hover {
-      color: var(--accent);
-    }
-
-    .hero {
-      display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 40px;
-      padding: 26px 0 38px;
-      border-bottom: 1px solid var(--ink);
-    }
-
-    .hero-copy {
-      min-width: 0;
-      flex: 1;
-      padding-bottom: 4px;
-    }
-
-    h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.45rem, 6vw, 4.4rem);
-      font-weight: 500;
-      line-height: 1.12;
-      letter-spacing: 0.08em;
-      color: var(--ink-strong);
-      margin: 0 0 14px;
-    }
-
-    html[lang="en"] h1 {
-      font-size: clamp(2.15rem, 5.5vw, 4.2rem);
-      font-weight: 400;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      font-feature-settings: "liga" 1, "kern" 1;
-    }
-
-    .role {
-      font-family: var(--font-display);
-      font-size: clamp(1.05rem, 2vw, 1.32rem);
-      font-weight: 400;
-      line-height: 1.55;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      margin: 0;
-    }
-
-    html[lang="en"] .role {
-      font-style: italic;
-      font-size: clamp(1.05rem, 2.2vw, 1.4rem);
-      letter-spacing: 0.01em;
-    }
-
-    .portrait {
-      display: block;
-      width: 192px;
-      height: 192px;
-      aspect-ratio: 1 / 1;
-      flex-shrink: 0;
-      object-fit: cover;
-      object-position: 45% 20%;
-      padding: 6px;
-      background: var(--paper-bright);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      box-shadow: 0 14px 28px -20px rgba(15, 37, 27, 0.34);
-    }
-
-    .intro {
-      padding: 36px 0 40px;
-      width: 100%;
-    }
-
-    p {
-      margin: 0 0 16px;
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    .links {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 22px;
-    }
-
-    .links a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      color: var(--ink);
-      text-decoration: none;
-      border-radius: 6px;
-      border: 1px solid transparent;
-    }
-
-    .links a:hover {
-      color: var(--accent);
-      background: var(--surface);
-      border-color: var(--line);
-    }
-
-    .icon {
-      width: 28px;
-      height: 28px;
-      fill: currentColor;
-      flex-shrink: 0;
-    }
-
-    section.content {
-      display: grid;
-      grid-template-columns: 204px minmax(0, 1fr);
-      column-gap: 40px;
-      row-gap: 20px;
-      padding: 40px 0 44px;
-      border-top: 1px solid var(--line);
-      align-items: start;
-    }
-
-    h2 {
-      position: relative;
-      padding-top: 0;
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      font-weight: 500;
-      letter-spacing: 0.05em;
-      line-height: 1.35;
-      color: var(--ink-strong);
-      margin: 0;
-    }
-
-    html[lang="en"] h2 {
-      font-size: 1.45rem;
-      font-weight: 400;
-      letter-spacing: -0.01em;
-    }
-
-
-    .focus-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .focus-list li {
-      position: relative;
-      padding: 15px 0 15px 26px;
-      border-bottom: 1px solid var(--line);
-      font-family: var(--font-display);
-      font-size: 1.125rem;
-      line-height: 1.65;
-      color: var(--ink-strong);
-    }
-
-    .focus-list li:first-child {
-      padding-top: 2px;
-    }
-
-    .focus-list li:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
-    }
-
-    .focus-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: calc(15px + 0.82em);
-      width: 14px;
-      height: 1.5px;
-      background: var(--accent);
-    }
-
-    .focus-list li:first-child::before {
-      top: calc(2px + 0.82em);
-    }
-
-    .experience-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .experience-item {
-      display: grid;
-      grid-template-columns: 132px minmax(0, 1fr);
-      column-gap: 24px;
-      row-gap: 3px;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--line);
-      align-items: baseline;
-    }
-
-    .experience-item:first-child {
-      padding-top: 2px;
-    }
-
-    .experience-item:last-child {
-      padding-bottom: 0;
-      border-bottom: 0;
-    }
-
-    .experience-date {
-      grid-column: 1;
-      grid-row: 1 / span 2;
-      color: var(--muted);
-      font-size: 0.90625rem;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .experience-place {
-      grid-column: 2;
-      font-family: var(--font-display);
-      font-size: 1.09375rem;
-      font-weight: 600;
-      line-height: 1.45;
-      color: var(--ink-strong);
-    }
-
-    .experience-detail {
-      grid-column: 2;
-      font-size: 0.96875rem;
-      line-height: 1.55;
-      color: var(--muted);
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 22px 0 38px;
-      color: var(--muted);
-      font-size: 0.875rem;
-      letter-spacing: 0.02em;
-    }
-
-    @media (max-width: 820px) {
-      .shell {
-        padding: 0 28px;
-      }
-
-      .hero {
-        gap: 28px;
-      }
-
-      .portrait {
-        width: 156px;
-        height: 156px;
-      }
-
-      section.content {
-        grid-template-columns: 168px minmax(0, 1fr);
-        column-gap: 28px;
-      }
-    }
-
-    @media (max-width: 700px) {
-      body {
-        font-size: 16px;
-      }
-
-      .shell {
-        padding: 0 22px;
-      }
-
-      header {
-        padding: 20px 0 12px;
-        gap: 16px;
-      }
-
-      .hero {
-        align-items: center;
-        padding: 20px 0 28px;
-        gap: 18px;
-      }
-
-      .hero-copy {
-        padding-bottom: 0;
-      }
-
-      h1 {
-        font-size: clamp(2.15rem, 9vw, 3.1rem);
-        letter-spacing: 0.06em;
-        margin-bottom: 8px;
-      }
-
-      html[lang="en"] h1 {
-        font-size: clamp(1.95rem, 8vw, 2.85rem);
-      }
-
-      .role {
-        font-size: 1rem;
-        line-height: 1.5;
-        letter-spacing: 0.03em;
-      }
-
-      html[lang="en"] .role {
-        font-size: 1rem;
-      }
-
-      .portrait {
-        width: 102px;
-        height: 102px;
-        padding: 4px;
-      }
-
-      .intro {
-        padding: 28px 0 30px;
-        max-width: none;
-      }
-
-      .links {
-        margin-top: 18px;
-      }
-
-      section.content {
-        grid-template-columns: 1fr;
-        row-gap: 20px;
-        padding: 30px 0 34px;
-      }
-
-      h2,
-      html[lang="en"] h2 {
-        font-size: 1.32rem;
-      }
-
-      .focus-list li {
-        font-size: 1.03125rem;
-        padding: 13px 0 13px 24px;
-      }
-
-      .focus-list li:first-child {
-        padding-top: 0;
-      }
-
-      .focus-list li::before {
-        top: calc(13px + 0.82em);
-        width: 12px;
-      }
-
-      .focus-list li:first-child::before {
-        top: 0.82em;
-      }
-
-      .experience-item {
-        grid-template-columns: 112px minmax(0, 1fr);
-        column-gap: 16px;
-        padding: 15px 0;
-      }
-
-      .experience-date {
-        font-size: 0.875rem;
-      }
-
-      .experience-place {
-        font-size: 1.03125rem;
-      }
-
-      .experience-detail {
-        font-size: 0.9375rem;
-      }
-
-      footer {
-        padding: 20px 0 30px;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .shell {
-        padding: 0 16px;
-      }
-
-      .hero {
-        gap: 14px;
-      }
-
-      h1 {
-        font-size: 2.05rem;
-      }
-
-      html[lang="en"] h1 {
-        font-size: 1.8rem;
-      }
-
-      .role,
-      html[lang="en"] .role {
-        font-size: 0.9375rem;
-      }
-
-      .portrait {
-        width: 82px;
-        height: 82px;
-        padding: 3px;
-      }
-
-      .experience-item {
-        grid-template-columns: 1fr;
-        row-gap: 2px;
-      }
-
-      .experience-date {
-        grid-column: 1;
-        grid-row: 1;
-        margin-bottom: 2px;
-      }
-
-      .experience-place {
-        grid-column: 1;
-        grid-row: 2;
-      }
-
-      .experience-detail {
-        grid-column: 1;
-        grid-row: 3;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      header,
-      .hero,
-      .intro,
-      section.content,
-      footer {
-        animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-      }
-
-      a,
-      button {
-        transition: none !important;
-      }
-    }
-
-    @media print {
-      body {
-        border-top: 0;
-        background: #ffffff;
-        color: #111111;
-      }
-
-      .language,
-      .skip {
-        display: none;
-      }
-
-      .shell {
-        max-width: none;
-        padding: 0;
-      }
-
-      .portrait {
-        box-shadow: none;
-        border: 1px solid #cccccc;
-      }
-
-      a {
-        text-decoration: none;
-      }
-
-      section.content {
-        break-inside: avoid;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曲贝贝 · AI 平台产品经理</title>
+<meta name="description" content="曲贝贝的个人主页。常居上海，做企业 Agent 和机器学习平台，关注轻应用开发、Agent 评测与权限设计。">
+<meta property="og:title" content="曲贝贝 · AI 平台产品经理">
+<meta property="og:type" content="website">
+<meta property="og:description" content="企业 Agent 和机器学习平台的产品实践。">
+<meta name="theme-color" content="#faf9f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14231e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect rx='14' width='60' height='60' fill='%231b4234'/%3E%3Ctext x='30' y='40' font-size='29' font-style='italic' font-family='serif' fill='%23faf9f4' text-anchor='middle'%3EBQ%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+ --ink:#193f32; --text:#30473d; --muted:#637269; --rule:#d8ded4; --paper:#faf9f4;
+ --song:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",SimSun,Georgia,serif;
+ --sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+ --display:Baskerville,Georgia,"Times New Roman",var(--song);
+ --gap:23px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;color:var(--ink);background:var(--paper);-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,figure{margin:0}
+body{font:16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+button,a{color:inherit;font:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{background:none;border:0;padding:0}
+button:disabled{cursor:default;opacity:.35}
+:focus-visible{outline:2px solid #427651;outline-offset:4px}
+::selection{background:#dbe5d1}
+[hidden]{display:none!important}
+.symbols,.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip:focus{position:absolute;top:2px;padding:.5em 1em;background:white;z-index:20}
+svg{display:block}
+svg[viewBox="0 0 24 24"]{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.frame{width:min(1104px,85%);margin:auto}
+header,nav,.langs,.meta,.social,.section-head,.card-tag,.dialog-head,#another,footer,.contact{display:flex;align-items:center}
+header{height:80px;justify-content:space-between}
+.signature{font:600 36px/1 "Snell Roundhand","Savoye LET","Apple Chancery","URW Chancery L",cursive;letter-spacing:-1.15px;transform:rotate(-4deg);white-space:nowrap}
+nav{gap:38px;font-size:15px;letter-spacing:.04em}
+nav>a{position:relative;padding:10px 0}
+nav>a:after{position:absolute;content:"";width:100%;height:1px;background:currentColor;bottom:6px;left:0;transform:scaleX(0);transition:transform .2s}
+nav>a:hover:after{transform:scaleX(1)}
+.langs{padding-left:26px;position:relative;gap:5px;letter-spacing:0;font-size:14px}
+.langs:before{content:"";position:absolute;left:0;height:16px;border-left:1px solid #bec8bc}
+.langs button{padding:8px 4px;color:var(--muted)}
+.langs [aria-pressed=true]{color:var(--ink);font-weight:650}
+.langs i,.meta i{font-style:normal;color:#a4afa3}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 34.5%;grid-template-rows:auto auto;align-content:center;column-gap:7.5%;padding:54px 3.1% 70px 0;position:relative}
+.identity{grid-column:1;align-self:end}
+h1,h2,h3,.title,.place{font-family:var(--display);font-weight:700;line-height:1.28}
+h1{font-size:clamp(60px,5.5vw,76px);letter-spacing:.07em}
+h1 em{font-style:normal;position:relative;isolation:isolate;white-space:nowrap}
+h1 em:before{content:"";position:absolute;left:0;right:4%;bottom:-.053em;height:.165em;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 16' preserveAspectRatio='none'%3E%3Cpath d='M2 12 Q78 -3 186 6 Q190 7 189 10 Q91 4 2 15Z' fill='%23b6be85'/%3E%3Cpath d='M22 15 Q109 5 171 13' fill='none' stroke='%23b6be85' stroke-width='1.2'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.meta{margin-top:13px;font-size:16px;color:#486555;letter-spacing:.04em;font-weight:450}
+.meta strong{font-size:18px;font-weight:520;letter-spacing:.05em}
+.meta i{width:1px;height:15px;background:#bac4b6;margin:0 16px}
+.meta svg{width:17px;height:17px;margin-right:5px}
+.bio{grid-column:1;margin-top:18px;align-self:start;color:var(--text)}
+.bio p{font:500 18px/1.92 var(--song);text-wrap:pretty;letter-spacing:.012em;max-width:33.5em}
+.bio p+p{margin-top:6px}.bio .current{white-space:nowrap}
+.social{gap:19px;margin:19px 0 0 -3px;color:var(--ink)}
+.social a{width:32px;height:38px;display:grid;place-items:center;transition:transform .22s}
+.social svg{width:27px;height:27px;stroke-width:1.65}
+.social svg.gh{width:25px;height:25px;stroke:none;fill:currentColor}
+.portrait{width:100%;aspect-ratio:1;position:relative;grid-column:2;grid-row:1/3;align-self:center}
+.print{position:relative;background:#fffefa;padding:10px;box-shadow:0 12px 26px #2d412b13,0 2px 5px #2d412b14,0 0 0 1px #3b4d3412;transform:rotate(2.6deg);border-radius:3px}
+.crop{overflow:hidden;aspect-ratio:1;background:#e5eadb}
+.crop img{display:block;width:100%;height:100%;object-fit:cover;object-position:36% center;transform:scale(1.31);transform-origin:50% 32%}
+.sprig{position:absolute;right:-16%;width:40%;bottom:-12%;transform:rotate(6deg);pointer-events:none;filter:drop-shadow(0 2px 1px #2235070e)}
+#results{padding-top:15px}
+.section-head{justify-content:space-between;margin-bottom:23px}
+h2{font-size:32px;letter-spacing:.045em}
+.round{display:grid;place-items:center;width:39px;height:39px;border:1px solid #b9c7bb;border-radius:50%;transition:background .25s,border-color .25s,color .25s}
+.rail{display:grid;gap:var(--gap);grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto 1fr;align-items:start;text-align:left;outline-offset:5px;line-height:1.6}
+.card .cover,.title,.summary{grid-column:1/-1}
+.card:focus-visible{outline-offset:5px}
+.mint{--tint:#e1ebdf;--mid:#a4bda7;--lit:#f6f8eb;--line:#285541}
+.sand{--tint:#f4ead7;--mid:#d8b87d;--lit:#fff9e8;--line:#83562d}
+.blue{--tint:#e2ebee;--mid:#9bb8c4;--lit:#f4f8f7;--line:#33586e}
+.clay{--tint:#f0e4dd;--mid:#d1a694;--lit:#fff9ea;--line:#7f4436}
+.cover{height:auto;aspect-ratio:1.76;display:block;border-radius:11px;background:var(--tint);overflow:hidden;position:relative;color:var(--line)}
+.cover:before{content:"";position:absolute;inset:0;opacity:.108;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' opacity='.8' d='M0 0H160V160H0Z'/%3E%3C/svg%3E");background-size:150px}
+.cover svg{width:100%;height:100%;scale:1.07;transition:transform .48s cubic-bezier(.2,.65,.3,1)}
+.card-tag{font-size:13.5px;letter-spacing:.026em;color:var(--line);margin-top:16px;font-weight:500}
+.title{font-size:clamp(18px,1.48vw,20px);line-height:1.45;margin-top:7px;text-wrap:pretty}
+.summary{font-size:14.5px;line-height:1.8;color:var(--muted);margin-top:8px;text-wrap:pretty}
+.open{grid-column:2;grid-row:2;margin-top:17px;color:var(--line)}
+.open svg{width:17px;height:17px;transition:transform .2s}
+#experience{margin-top:73px;display:grid;grid-template-columns:29% 1fr;gap:5%;padding:0 0 59px}
+.experience-heading p{font:500 16px/1.8 var(--song);color:var(--muted);margin-top:12px;max-width:19em;text-wrap:pretty}
+.era{display:grid;grid-template-columns:24% 1fr;align-items:baseline;column-gap:3%;padding:5px 0 23px}
+.era+.era{padding:24px 0 0;border-top:1px solid var(--rule)}
+.history .era:nth-child(3){padding-top:17px;border-top:0}
+@media(min-width:1081px){:lang(en) .era{grid-template-columns:36% 1fr;column-gap:2%}}
+:lang(en) .history .era:nth-child(3) .place{font-size:18px;text-wrap:balance}
+.place{font-size:20px}
+.jobs{display:grid;gap:14px}
+.jobs>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.jobs b{font-size:15.5px;font-weight:450}
+.jobs time{color:var(--muted);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+footer{position:relative;padding:24px 0 30px;border-top:1px solid var(--rule);color:var(--muted);font-size:14px}
+footer small{font:16px/1.55 var(--display);letter-spacing:.01em}
+.contact{margin:0 24px 0 auto;gap:4px;position:relative}
+#copy{width:32px;height:36px;display:grid;place-items:center}
+#copy svg{width:18px;height:18px}
+#feedback{position:absolute;bottom:100%;right:0;white-space:nowrap;font-size:13px;color:var(--ink)}
+html:has(dialog[open]){overflow:hidden}
+dialog{color:inherit;background:var(--paper);border:none;width:min(680px,92vw);max-width:100%;max-height:86vh;max-height:86dvh;border-radius:18px;padding:0;overflow:auto;overscroll-behavior:contain;box-shadow:0 22px 100px #091b1230}
+dialog::backdrop{background:#0e211c73;backdrop-filter:blur(4px)}
+.dialog-head{position:sticky;top:0;justify-content:space-between;background:var(--paper);padding:26px 44px 14px;color:var(--line);font-size:15px;z-index:3}
+.dialog-head .round{width:35px;height:35px}
+.article-text{padding:0 44px 35px}
+.example{margin-top:16px;padding:15px 18px;background:var(--tint);border-radius:10px;font-size:14px;color:var(--line)}
+.example>div:first-child{display:flex;gap:5px;border-bottom:1px solid color-mix(in srgb, var(--line) 18%, transparent);margin-bottom:12px}
+.example button{padding:2px 12px 9px;font-size:14px;border-bottom:2px solid transparent}
+.example [aria-pressed=true]{border-bottom-color:currentColor;font-weight:600}
+.example>div+div{display:flex;align-items:center;gap:16px;line-height:1.6;min-height:48px}
+.example b{font:700 22px/1.65 var(--display);white-space:nowrap;min-width:4em}
+.article-text h2{letter-spacing:.01em;text-wrap:pretty}
+.article-text h3{margin:26px 0 8px;font-size:20px}
+.article-text p{line-height:1.9;color:var(--text);text-wrap:pretty}
+.takeaway{background:var(--tint);padding:13px 18px;margin:25px 0;border-radius:9px;font-weight:500}
+#another{gap:12px;flex-wrap:wrap;width:100%;font-size:15px;text-align:left}
+#another span:first-child{color:var(--muted);font-size:13px}
+#another svg{margin-left:auto}
+:lang(en) h1{font-size:clamp(48px,5vw,69px);letter-spacing:-.04em;font-weight:500}
+:lang(en) h1 em{font-style:italic}
+:lang(en) .bio p,:lang(en) .experience-heading p{font-family:var(--display);font-size:21px;line-height:1.58;font-weight:400}
+:lang(en) h2,:lang(en) .title{letter-spacing:-.018em}
+:lang(en) .title{font-size:22px;line-height:1.24}
+:lang(en) .jobs b{font-size:14px}
+:lang(en) .meta strong{letter-spacing:0}
+@media(hover:hover){
+ .round:hover:not(:disabled){background:var(--ink);color:white;border-color:var(--ink)}
+ .social a:hover{transform:translateY(-3px)}
+ .card:hover .cover svg{transform:scale(1.065)}
+ .card:hover .open svg{transform:translate(2px,-2px)}
+ .contact a:hover{text-decoration:underline;text-underline-offset:4px}
+}
+.buddy{position:absolute;display:flex;align-items:center;bottom:calc(100% - 3px);left:0;width:max-content;max-width:100%;height:129px;justify-content:flex-start}
+.cat-window{display:block;position:relative;width:119px;aspect-ratio:192/208;overflow:hidden;flex:none;user-select:none;pointer-events:none;isolation:isolate}
+.cat-window img{position:absolute;left:0;top:0;width:800%;height:1100%;max-width:none;transform-origin:0 0}
+.cat-note{position:relative;white-space:nowrap;margin-left:-6px;transform:translateY(-16px) rotate(-4deg);font:500 16px/1.6 "Kaiti SC","STKaiti",var(--song);color:var(--ink);transition:transform .2s}
+.cat-note:after{position:absolute;content:"";width:23px;height:12px;top:108%;left:-8px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;border-bottom-right-radius:95%;opacity:.7;transform:rotate(-10deg)}
+.buddy[data-action] .cat-note{transform:translateY(-19px) rotate(-3deg)}
+:lang(en) .cat-note{font:italic 17px/1.4 var(--display)}
+@media(max-width:1150px){
+ .rail{gap:18px}.title{font-size:18px}.summary{font-size:14px}
+}
+@media(max-width:1080px){
+ .frame{width:87%}.hero{column-gap:6%;grid-template-columns:1fr 35%;padding-top:40px;padding-bottom:68px}
+ .bio p{font-size:17px}.meta strong{font-size:17px}
+ .rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 34px}
+ .card{grid-template-columns:33% 1fr auto;grid-template-rows:auto auto auto;align-content:center;column-gap:0}
+ .card .cover{grid-area:1/1/4/2;aspect-ratio:1.03;align-self:center;margin-right:16px}
+ .cover svg{scale:1.51}
+ .card-tag,.title,.summary{grid-column:2/4}
+ .card-tag{grid-column:2;margin:0;font-size:13px}.open{grid-area:1/3;margin:0}
+ .title{margin-top:4px;font-size:18px}.summary{margin-top:5px;font-size:13.5px;line-height:1.65}
+ :lang(en) .title{font-size:19px}
+ #experience{grid-template-columns:27% 1fr;gap:6%}
+ .era{grid-template-columns:21% 1fr}.jobs b{font-size:14px}
+ :lang(en) .jobs>div{flex-direction:column;gap:2px}
+}
+@media(max-width:920px){
+ :root{--gap:20px}header{height:83px}nav{gap:25px}
+ .hero{grid-template-columns:1fr 35%;column-gap:5%;padding-bottom:50px}
+ h1{font-size:6vw}.bio{margin-top:15px}.meta{margin-top:13px}.bio p{font-size:16px;line-height:1.85}
+ .social{margin-top:15px}.print{padding:7px}
+ h2{font-size:28px}
+ #experience{grid-template-columns:1fr;gap:24px;margin-top:64px;padding-bottom:123px}
+ .experience-heading p{max-width:100%;font-size:16px;margin-top:12px}
+ .era{grid-template-columns:27% 1fr}.jobs b{font-size:15px}
+ :lang(en) .bio p{font-size:18px}:lang(en) h1{font-size:5vw}
+}
+@media(min-width:681px) and (max-width:920px){
+ .rail{gap:30px 24px}
+ .card{grid-template-columns:1fr auto;grid-template-rows:auto auto auto 1fr}
+ .card .cover{grid-area:1/1/2/3;aspect-ratio:2.5;margin:0}
+ .cover svg{scale:.86}
+ .card-tag,.title,.summary{grid-column:1/-1}.card-tag{grid-column:1;margin-top:10px}
+ .open{grid-column:2;grid-row:2;margin-top:12px}
+ .title{font-size:20px}
+ .summary{font-size:14px}
+}
+@media(max-width:680px){
+ :root{--gap:16px}
+ .frame{width:88%}header{height:73px}.signature{font-size:29px}
+ nav{gap:19px;font-size:14px}.aboutnav{display:none}.langs{padding-left:14px;gap:1px;font-size:13px}
+ .hero{grid-template-columns:1fr 39%;column-gap:5%;padding:27px 3% 41px 0;row-gap:28px}
+ .portrait{grid-row:1;grid-column:2}.identity{align-self:center}
+ .print{padding:5px}.sprig{width:43%;bottom:-13%}
+ .bio{grid-column:1/-1;margin:0 -3% 0 0}.bio p{font-size:16.5px;line-height:1.85;letter-spacing:0}
+ .bio p+p{margin-top:5px}h1{font-size:clamp(37px,11.2vw,63px);line-height:1.26}
+ h1 em{display:inline-block}
+ #intro>span[data-l="zh"]{font-size:1em}
+ #intro>span[data-l="zh"] em{font-size:1em;display:table}
+ .meta{font-size:13px;margin-top:15px;letter-spacing:0}.meta strong{font-size:14px;letter-spacing:.01em}.meta i{margin:0 9px;height:12px}.meta svg{width:14px;height:14px;margin-right:2px}
+ .crop img{transform:scale(1.49)}.social{gap:17px;margin-top:14px}.social svg{width:25px;height:25px}.social svg.gh{width:23px;height:23px}
+ #results{padding-top:0}.section-head{margin-bottom:21px}.round{width:36px;height:36px}
+ h2{font-size:26px}
+ .rail{grid-template-columns:1fr;gap:25px}
+ .card{grid-template-columns:34% 1fr auto}
+ .card .cover{margin-right:15px;aspect-ratio:1;align-self:center}
+ .card-tag{font-size:12px}.open svg{width:15px;height:15px}
+ .title{font-size:clamp(16px,4.45vw,19px);margin-top:4px;letter-spacing:0}
+ .summary{margin-top:6px;font-size:13px;line-height:1.65}
+ .cat-note{font-size:15px}.buddy{height:104px;left:50%;transform:translateX(-50%);justify-content:center}
+ .cat-window{width:94px}
+ #experience{margin-top:50px;padding-bottom:124px;gap:22px}
+ .era{grid-template-columns:1fr;gap:14px;padding-bottom:18px}.era+.era{padding-top:20px}
+ .place{font-size:19px}.jobs{gap:12px}.jobs time{font-size:12px}.jobs b{font-size:14px}
+ .experience-heading p{max-width:100%;margin-top:9px}
+ footer{padding:16px 0 27px;font-size:12px}footer small{font-size:13px}.contact{margin-right:10px;gap:0}
+ #copy{width:25px}.dialog-head{padding:17px 22px 14px}.article-text{padding:0 22px 22px}
+ .example{padding:12px 10px}.example button{font-size:13px;padding:2px 5px 8px}.example>div+div{display:block;font-size:13px}.example b{display:block;font-size:19px}
+ .article-text h3{font-size:19px;margin-top:22px}.article-text p{font-size:15px;line-height:1.8}
+ #another{font-size:14px;gap:5px}#another span:first-child{flex-basis:100%}
+ :lang(en) h1{font-size:clamp(32px,10.1vw,50px)}
+ :lang(en) .meta{flex-wrap:wrap;gap:2px;margin-top:10px}
+ :lang(en) .meta strong{flex-basis:100%;font-size:13px}
+ :lang(en) .meta i{display:none}:lang(en) nav{gap:14px;letter-spacing:0;font-size:13px}
+ :lang(en) .title{font-size:18px}:lang(en) .bio p{font-size:18px}
+}
+@media(max-width:400px){
+ .langs{padding-left:0}.langs:before{display:none}nav{gap:15px}
+ .signature{font-size:26px}.frame{width:89%}
+}
+@media(min-width:681px) and (max-width:920px){
+ .buddy{left:50%;transform:translateX(-50%);justify-content:center}.cat-window{width:98px}.buddy{height:108px}
+ :lang(en) .meta{flex-wrap:wrap}:lang(en) .meta strong{font-size:15px}:lang(en) .meta i{margin-inline:10px}
+}
+@media(max-width:360px){
+ .signature{font-size:22px}:lang(en) nav{gap:10px}nav a{letter-spacing:0}
+ .langs{gap:0}nav{gap:10px;font-size:13px}.meta strong{font-size:13px}.meta i{margin:0 6px}
+ footer .round{display:none}.contact{margin-right:0}.jobs>div{flex-direction:column;gap:2px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*,*::after,*::before{transition:none!important;animation:none!important}
+}
+
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--paper:#14231e;--ink:#eef1e6;--text:#d9e3d8;--rule:#3a5046;--muted:#b0c1b6}
+ .meta,.card-tag,.dialog-head,.open{color:#c0d5c4}
+ .print{background:#eeeae0}.cover{filter:brightness(.86) saturate(.88)}
+ .round{border-color:#72897d}.round:hover:not(:disabled),.skip:focus{color:var(--paper);background:var(--ink)}
+ .takeaway{color:#1a382c!important}::selection{background:#486653}
+ h1 em:before{opacity:.82}
+}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main"><span data-l="zh">跳到正文</span><span data-l="en" hidden>Skip to content</span></a>
-  <div class="shell">
-    <header>
-      <a class="brand" href="#main"><span data-l="zh">曲贝贝</span><span data-l="en" hidden>Beibei Qu</span></a>
-      <div class="header-right">
-        <div class="language" role="group" aria-label="Language / 语言">
-          <button type="button" data-switch="zh" aria-pressed="true" lang="zh-CN">中文</button><span aria-hidden="true">/</span><button type="button" data-switch="en" aria-pressed="false" lang="en">EN</button>
-        </div>
-      </div>
-    </header>
-    <main id="main">
-      <div class="hero">
-        <div class="hero-copy">
-          <h1><span data-l="zh">曲贝贝</span><span data-l="en" hidden>Beibei Qu</span></h1>
-          <p class="role"><span data-l="zh">字节跳动 ｜ AI 产品经理</span><span data-l="en" hidden>ByteDance | AI Product Manager</span></p>
-        </div>
-        <img class="portrait" src="./assets/portrait.jpg" alt="曲贝贝" width="192" height="192" fetchpriority="high">
-      </div>
-      <div class="intro">
-        <p><span data-l="zh">你好呀！我是曲贝贝，一名 AI 产品经理，主要做内容安全平台和 Agent 相关产品。</span><span data-l="en" hidden>Hi! I'm Beibei Qu, an AI Product Manager working on content safety platforms and agent-related products.</span></p>
-        <p><span data-l="zh">2021 年校招加入字节跳动，现在在 <a href="https://www.tiktok.com/about">TikTok</a> 工作。长期居住在上海，工作之外喜欢健身和旅行。</span><span data-l="en" hidden>I joined ByteDance through campus recruitment in 2021 and now work at <a href="https://www.tiktok.com/about">TikTok</a>. I'm based in Shanghai, and outside of work I enjoy fitness and travel.</span></p>
-        <div class="links">
-          <a href="https://github.com/Beibeiqu" rel="me" aria-label="GitHub" title="GitHub">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.4-1.22.71-1.5-2.49-.28-5.11-1.25-5.11-5.54 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.95 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.44 3.08-1.15 3.08-1.15.61 1.53.23 2.67.11 2.95.72.78 1.16 1.78 1.16 3 0 4.3-2.62 5.26-5.12 5.54.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
-          </a>
-          <a class="email-link" href="mailto:beibeiqu@foxmail.com" aria-label="邮件联系" title="邮件联系">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm9 9L3 7v11h18V7l-9 6Zm0-2.4L19 6H5l7 4.6Z"/></svg>
-          </a>
-        </div>
-      </div>
-      <section class="content" id="focus" aria-labelledby="focus-heading">
-        <h2 id="focus-heading"><span data-l="zh">关注方向</span><span data-l="en" hidden>Focus</span></h2>
-        <ul class="focus-list">
-          <li><span data-l="zh">Agent 权限、合规与安全</span><span data-l="en" hidden>Agent permissions, compliance, and safety</span></li>
-          <li><span data-l="zh">企业数字员工与 AI 原生平台</span><span data-l="en" hidden>Enterprise digital workers and AI-native platforms</span></li>
-          <li><span data-l="zh">业务 Agent 评测与生产运行</span><span data-l="en" hidden>Business agent evaluation and production operations</span></li>
-        </ul>
-      </section>
-      <section class="content" id="experience" aria-labelledby="experience-heading">
-        <h2 id="experience-heading"><span data-l="zh">我的经历</span><span data-l="en" hidden>Experience &amp; Education</span></h2>
-        <ol class="experience-list">
-          <li class="experience-item">
-            <span class="experience-date"><span data-l="zh">2021 - 至今</span><span data-l="en" hidden>2021 - Present</span></span>
-            <span class="experience-place"><span data-l="zh">字节跳动</span><span data-l="en" hidden>ByteDance</span></span>
-            <span class="experience-detail"><span data-l="zh">AI 产品经理</span><span data-l="en" hidden>AI Product Manager</span></span>
-          </li>
-          <li class="experience-item">
-            <span class="experience-date">2020 - 2021</span>
-            <span class="experience-place"><span data-l="zh">字节跳动</span><span data-l="en" hidden>ByteDance</span></span>
-            <span class="experience-detail"><span data-l="zh">数据科学实习生</span><span data-l="en" hidden>Data Science Intern</span></span>
-          </li>
-          <li class="experience-item">
-            <span class="experience-date">2018 - 2021</span>
-            <span class="experience-place"><span data-l="zh">同济大学</span><span data-l="en" hidden>Tongji University</span></span>
-            <span class="experience-detail"><span data-l="zh">管理科学与工程</span><span data-l="en" hidden>Management Science and Engineering</span></span>
-          </li>
-        </ol>
-      </section>
-    </main>
-    <footer>
-      <span><span data-l="zh">© 2026 曲贝贝</span><span data-l="en" hidden>© 2026 Beibei Qu</span></span>
-    </footer>
+
+<svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <pattern id="graph" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M17 0H0V17" fill="none" stroke="currentColor" stroke-width=".6" opacity=".21"/></pattern>
+  <pattern id="hatch" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.35" opacity=".68"/></pattern>
+  <pattern id="shade" width="2.5" height="2.5" patternUnits="userSpaceOnUse" patternTransform="rotate(54)"><path d="M0 0V3" stroke="currentColor" stroke-width="2.15"/></pattern>
+  <pattern id="dots" width="4.5" height="4.5" patternUnits="userSpaceOnUse"><circle cx="2.25" cy="2.25" r=".65" fill="currentColor" stroke="none" opacity=".72"/></pattern>
+  <radialGradient id="mist"><stop offset=".1" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="fade"><ellipse cx="180" cy="91" rx="221" ry="135" fill="url(#mist)"/></mask>
+  <g id="guides" fill="none" stroke="currentColor" stroke-width=".68">
+    <path d="M0 0H360V178H0Z" fill="url(#graph)" mask="url(#fade)" stroke="none"/>
+    <circle cx="180" cy="89" r="73" stroke-dasharray="1.5 3.1" opacity=".48"/>
+    <path d="M36 89H324M180 4V174" opacity=".43" stroke-dasharray="7 3 1 3"/>
+    <path d="M54 89h9m-4.5-4.5v9m238-4.5h9m-4.5-4.5v9M96 33h7m-3.5-3.5v7M259 145h7m-3.5-3.5v7"/>
+    <circle cx="107" cy="89" r="2.2" fill="var(--tint)"/><circle cx="253" cy="89" r="2.2" fill="var(--tint)"/>
+  </g>
+  <g id="block" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+    <path fill="var(--lit)" d="M0-21 37 0 0 21-37 0Z"/>
+    <path fill="var(--mid)" d="M0 21 37 0V39L0 60Z"/>
+    <path fill="url(#hatch)" d="M0 21 37 0V39L0 60Z"/>
+    <path fill="var(--tint)" d="M0 21-37 0V39L0 60Z"/>
+    <path d="M-37 0V39L0 60V21Z" fill="url(#dots)" opacity=".42"/>
+    <path d="M-29 0 0-16 29 0 0 16Z" stroke-width=".65" fill="none" opacity=".55"/>
+    <path d="M-33 6v30l29 16M32 8v29L6 52" stroke-width=".72" fill="none"/>
+  </g>
+  <symbol id="build" viewBox="0 0 360 178">
+   <use href="#guides"/>
+   <g stroke="currentColor" stroke-linejoin="round">
+    <path fill="url(#dots)" stroke="none" d="M88 117 179 72 275 116 185 169Z" opacity=".6"/>
+    <path d="M74 110 179 170 285 110 179 51ZM130 34l150 86M83 118 229 35" stroke-width=".65" fill="none" opacity=".63"/>
+    <g transform="translate(180 103) scale(.75)">
+     <use href="#block" y="-40"/><use href="#block" x="-42" y="-16"/><use href="#block" x="42" y="-16"/><use href="#block" y="8"/>
+     <path stroke-dasharray="4 4" fill="none" d="M-37-71V-22M37-71V-22M0-51V-6"/>
+     <use href="#block" y="-91"/>
+     <path d="M-10-91H10M0-97V-85" stroke-width="1.85"/>
+    </g>
+    <g stroke-width=".8" fill="none"><path d="M103 50 131 34v58M227 41l32 18v47" stroke-dasharray="3 3"/><circle cx="103" cy="50" r="2"/><circle cx="259" cy="59" r="2"/>
+    <path d="M238 25v12m-6-6h12M113 137v8m-4-4h8"/></g>
+   </g>
+  </symbol>
+  <symbol id="evaluate" viewBox="0 0 360 178">
+   <use href="#guides"/>
+   <g stroke="currentColor" fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M76 114h206M86 45h38M243 53h42M87 79h184" opacity=".4" stroke-dasharray="1 3"/>
+    <path d="M85 109 120 84 152 92 187 61 214 74 262 38 283 43" stroke-width="1.1"/>
+    <path d="M262 38V114M120 84V114M85 109v5m198-71V114" opacity=".7" stroke-width=".6" stroke-dasharray="3 2"/>
+    <circle cx="85" cy="109" r="2.6" fill="var(--lit)"/><circle cx="120" cy="84" r="2.7" fill="var(--lit)"/><circle cx="262" cy="38" r="3.2" fill="var(--lit)"/>
+    <path d="M139 138h127l-20 10h-97z" fill="url(#dots)" stroke="none" opacity=".65"/>
+    <g transform="translate(171 76) rotate(43)">
+      <rect x="45" y="-6" width="23" height="12" fill="var(--mid)"/><path d="M51 1h10m-10 2h10M55-5V5" stroke-width=".8"/>
+      <rect x="60" y="-9" width="57" height="18" rx="6" fill="var(--mid)" stroke-width="1.5"/>
+      <rect x="60" y="-9" width="57" height="18" rx="6" fill="url(#hatch)"/>
+      <path d="M64 4h48l4-2-1 5-5 2H66Z" fill="currentColor" stroke-width=".7" opacity=".7"/>
+      <path d="M71-8V8M108-8V8M110-8V8M67-8V8M73-5H104" stroke-width="1.2"/>
+      <circle r="51" fill="var(--mid)" stroke-width="1.5"/>
+      <circle r="49" fill="url(#hatch)" stroke-width=".7"/>
+      <circle r="46" fill="var(--tint)" stroke-width="1.2"/>
+      <circle r="43" fill="var(--lit)" stroke-width="1.7"/>
+    </g>
+    <path d="M135 96V55M136 99H203M151 47v52m16-59v59m16-59v59m16-48v48M136 55H201m-65 14h72m-72 15h72" opacity=".32" stroke-width=".6"/>
+    <path d="M136 79l23 10 31-35 18 11V99H136Z" stroke="none" fill="url(#dots)"/>
+    <path d="M130 76 159 89 190 54 213 68" stroke-width="2.4"/>
+    <circle cx="159" cy="89" r="4.6" fill="var(--lit)" stroke-width="2"/>
+    <circle cx="190" cy="54" r="4.6" fill="currentColor"/><path d="M141 61Q148 44 169 40" stroke-width="1.9"/>
+    <path d="M93 54h12m-6-6v12M267 99h9m-4.5-4.5v9" stroke-width=".9"/>
+   </g>
+  </symbol>
+  <symbol id="protect" viewBox="0 0 360 178">
+   <use href="#guides"/>
+   <g stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="1.1" stroke-linecap="round">
+    <path d="M72 112C77 57 264 38 286 66S146 152 72 112Z" transform="rotate(-8 180 89)" stroke-dasharray="4 4" stroke-width=".8"/>
+    <g transform="translate(177 89)">
+     <ellipse cy="55" rx="65" ry="6" fill="url(#dots)" stroke="none"/>
+     <path d="M-31-4V-29A31 31 0 0 1 31-29V-4H18V-29A18 18 0 0 0-18-29V-4Z" fill="var(--lit)" stroke-width="1.6"/>
+     <path d="M-26-4V-30A26 26 0 0 1 26-30V-4H18V-29A18 18 0 0 0-18-29V-4Z" fill="url(#hatch)" stroke-width=".8"/>
+     <path d="M-28-30A28 28 0 0 1 0-57M28-31V-21"/>
+     <rect x="-37" y="-16" width="85" height="65" rx="8" fill="var(--mid)" stroke-width="1.7"/>
+     <rect x="-37" y="-16" width="85" height="65" rx="8" fill="url(#shade)"/>
+     <rect x="-42" y="-16" width="81" height="65" rx="7" fill="var(--tint)" stroke-width="1.7"/>
+     <rect x="-38.5" y="-12" width="74" height="57" rx="4" fill="url(#dots)" stroke-width=".75"/>
+     <circle cx="-1.5" cy="16" r="22" fill="var(--lit)"/><circle cx="-1.5" cy="16" r="19" stroke-width=".65"/>
+     <path d="M-5 15a6.5 6.5 0 1 1 7 0l2 12H-7Z" fill="currentColor"/>
+     <path d="M-32-7h1m59 0h1m-61 46h1m59 0h1" stroke-width="2"/>
+    </g>
+    <path d="M79 100q8-8 19-5l10 16-9 13-18-1z" stroke="none" fill="var(--tint)"/>
+    <circle cx="91" cy="107" r="18" fill="var(--lit)"/><circle cx="91" cy="102" r="5" fill="var(--mid)"/>
+    <path d="M81 117c2-11 18-11 20 0a15 15 0 0 1-20 0Z" fill="var(--mid)"/>
+    <circle cx="264" cy="62" r="16" fill="var(--lit)"/><path d="M257 62l5 5 9-11" stroke-width="2.1"/>
+    <path d="M104 62h11m-5.5-5.5v11M251 121h11m-5.5-5.5v11" stroke-width=".8"/>
+   </g>
+  </symbol>
+  <g id="plane" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round">
+    <path d="M-68 0V5L0 40 68 5V0Z" fill="var(--mid)"/>
+    <path d="M-68 0 0-35 68 0 0 35Z" fill="var(--lit)"/>
+    <path d="M-58 0 0-30 58 0 0 30Z" fill="url(#dots)" stroke-width=".7"/>
+  </g>
+  <symbol id="model" viewBox="0 0 360 178">
+   <use href="#guides"/>
+   <g stroke="currentColor" stroke-linejoin="round" fill="none" transform="translate(180 89)">
+    <path d="M-68-34V34M68-34V34M0-74V72" stroke-dasharray="3 3"/>
+    <use href="#plane" y="29"/><use href="#plane"/><use href="#plane" y="-29"/>
+    <g transform="translate(0 -29)" stroke-width="1.4">
+     <path d="M-44 0-9-16 36-2 10 18-44 0 0-1 36-2M-9-16 0-1 10 18" />
+     <circle cx="-44" cy="0" r="4" fill="var(--mid)"/><circle cx="-9" cy="-16" r="4" fill="var(--lit)"/><circle cx="36" cy="-2" r="4" fill="var(--mid)"/><circle cx="10" cy="18" r="4" fill="var(--lit)"/><circle r="6" cy="-1" fill="currentColor"/>
+    </g>
+    <path d="M-91 20v-40l-5 6m5-6 5 6m86 60v18m88-90v38l-5-6m5 6 5-6" stroke-width=".9"/>
+   </g>
+  </symbol>
+ </defs>
+</svg>
+<div class="frame" id="main">
+<a class="skip" href="#about"><span data-l="zh">跳到正文</span><span data-l="en" hidden>Skip to content</span></a>
+<header>
+ <a class="signature" href="#main" lang="en" aria-label="Beibei Qu">Beibei Qu</a>
+ <nav>
+  <a href="#about" class="aboutnav"><span data-l="zh">关于我</span><span data-l="en" hidden>About</span></a>
+  <a href="#results"><span data-l="zh">产品实践</span><span data-l="en" hidden>Work</span></a>
+  <a href="#experience"><span data-l="zh">个人经历</span><span data-l="en" hidden>Experience</span></a>
+  <div class="langs"><button type="button" data-switch="zh" lang="zh-CN" aria-pressed="true">中</button><i aria-hidden="true">/</i><button type="button" data-switch="en" lang="en" aria-pressed="false">EN</button></div>
+ </nav>
+</header>
+<main>
+<section id="about" class="hero" aria-labelledby="intro">
+ <div class="identity">
+  <h1 id="intro"><span lang="zh-CN" data-l="zh"><em>曲贝贝</em></span><span lang="en" data-l="en" hidden><em>Beibei Qu</em></span></h1>
+  <p class="meta"><strong><span data-l="zh">AI 平台产品经理</span><span data-l="en" hidden>AI Platform Product Manager</span></strong><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><span data-l="zh">上海</span><span data-l="en" hidden>Shanghai</span></p>
+ </div>
+ <div class="portrait">
+   <div class="print"><div class="crop"><img src="./assets/portrait.jpg" alt="曲贝贝" width="1280" height="853" fetchpriority="high"></div></div>
+   <svg viewBox="0 0 152 198" class="sprig" aria-hidden="true" fill="none">
+<defs>
+ <g id="olive">
+  <path d="M0 0C-5-10-16-29 1-58 3-37 15-18 0 0Z" fill="currentColor" stroke="currentColor" stroke-width=".7"/>
+  <path d="M0 0Q-6-29 .8-57C3-37 14-18 0 0Z" fill="url(#fine)" opacity=".66"/>
+  <path d="M0 1Q-6-28 1-55M-2-9l5-11M-3-19l-4-10m5-3 4-11" stroke="#fcfaed" stroke-width=".72"/>
+ </g>
+ <pattern id="fine" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path d="M0 0V3" stroke="#fdf9e9" stroke-width="1.1"/></pattern>
+</defs>
+<path d="M21 193Q72 136 107 27M50 151Q58 119 36 84M63 128C87 107 122 100 142 57M86 87Q85 62 60 30M80 101Q95 93 125 54M46 158Q88 135 131 123" stroke="#f9f7f0" stroke-width="4.3"/>
+<path d="M21 193Q72 136 107 27M50 151Q58 119 36 84M63 128C87 107 122 100 142 57M86 87Q85 62 60 30M80 101Q95 93 125 54M46 158Q88 135 131 123" stroke="#3c5540" stroke-width="1.8" stroke-linecap="round"/>
+<g style="color:#526a45">
+ <use href="#olive" transform="translate(100 46) rotate(25) scale(.86)"/>
+ <use href="#olive" transform="translate(87 75) rotate(-9) scale(.94)" style="color:#3b5947"/>
+ <use href="#olive" transform="translate(80 65) rotate(-32) scale(.87)"/>
+ <use href="#olive" transform="translate(95 87) rotate(38) scale(.99)" style="color:#82905b"/>
+ <use href="#olive" transform="translate(109 97) rotate(42) scale(.93)"/>
+ <use href="#olive" transform="translate(95 107) rotate(73) scale(.98)" style="color:#344d37"/>
+ <use href="#olive" transform="translate(43 98) rotate(-23) scale(.95)" style="color:#70824f"/>
+ <use href="#olive" transform="translate(50 127) rotate(-45) scale(1.08)" style="color:#334e3d"/>
+ <use href="#olive" transform="translate(55 132) rotate(5) scale(.99)" style="color:#526c48"/>
+ <use href="#olive" transform="translate(87 139) rotate(73) scale(1.06)" style="color:#79885d"/>
+ <use href="#olive" transform="translate(66 149) rotate(94) scale(.96)" style="color:#476342"/>
+</g>
+<path d="M62 146l13-21m-13 20 26-19M45 152l-15-25m14 28-24-11" stroke="#52613a" stroke-width="1.2"/>
+<g fill="#aa9053" stroke="#f7f6ec" stroke-width="1"><ellipse cx="76" cy="125" rx="4.6" ry="6.8" transform="rotate(32 76 125)"/><ellipse cx="87" cy="124" rx="5" ry="7.5" transform="rotate(44 87 124)"/><ellipse cx="30" cy="126" rx="5" ry="7.5" transform="rotate(-21 30 126)"/><ellipse cx="19" cy="141" rx="4.5" ry="7.1" transform="rotate(-41 19 141)"/></g>
+</svg>
+ </div>
+ <div class="bio">
+  <p><span data-l="zh">你好呀！我做过内容识别和机器学习平台，<span class="current">现在专注企业 Agent。</span></span><span data-l="en" hidden>Hi there! I work on enterprise AI agents. I’ve also built platforms for content recognition and machine learning.</span></p>
+  <p><span data-l="zh">我们的 Agent 开发平台让不写代码的同事也能搭建自己的工具。个人助手要交给整个团队用时，我会先明确它该用谁的权限，再和业务同事一起设计评测，验证它能不能把事情做对。</span><span data-l="en" hidden>Our agent development platform lets people build their own tools without writing code. Before a team starts using an agent, I ask whose permissions it should use and how we’ll know it did the job right.</span></p>
+  <div class="social">
+   <a href="mailto:Beibeiqu@foxmail.com" data-label="email"><svg viewBox="0 0 24 24"><rect x="2" y="4.4" width="20" height="15.2" rx="2.4"/><path d="m3 6 8 6.2a1.7 1.7 0 0 0 2 0L21 6"/></svg></a>
+   <a href="https://github.com/Beibeiqu" rel="me noopener" target="_blank" title="GitHub" aria-label="GitHub"><svg class="gh" viewBox="0 0 24 24"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.12.68-3.78-1.33-3.78-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.4-1.22.71-1.5-2.49-.28-5.11-1.25-5.11-5.54 0-1.22.44-2.22 1.16-3-.12-.28-.5-1.42.11-2.95 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.13-1.44 3.08-1.15 3.08-1.15.61 1.53.23 2.67.11 2.95.72.78 1.16 1.78 1.16 3 0 4.3-2.62 5.26-5.12 5.54.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg></a>
   </div>
-  <script>
-    (() => {
-      const titles = {zh:'曲贝贝 — 字节跳动 AI 产品经理',en:'Beibei Qu — AI Product Manager'};
-      const descriptions = {zh:'曲贝贝的个人主页。字节跳动 AI 产品经理，主要做内容安全平台和 Agent 相关产品，长期居住在上海。',en:'Beibei Qu is an AI Product Manager at ByteDance working on content safety platforms and agent-related products, based in Shanghai.'};
-      function setLanguage(lang) {
-        if (!['zh','en'].includes(lang)) lang='zh';
-        document.documentElement.lang=lang==='zh'?'zh-CN':'en';
-        document.querySelectorAll('[data-l]').forEach(el=>{el.hidden=el.dataset.l!==lang});
-        document.querySelectorAll('[data-switch]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.switch===lang)));
-        document.querySelector('.portrait').alt=lang==='zh'?'曲贝贝':'Beibei Qu';
-        const emailLabel=lang==='zh'?'邮件联系':'Email';
-        document.querySelector('.email-link').setAttribute('aria-label',emailLabel);
-        document.querySelector('.email-link').title=emailLabel;
-        document.title=titles[lang];
-        document.querySelector('meta[name="description"]').content=descriptions[lang];
-        document.querySelector('meta[property="og:title"]').content=titles[lang];
-        document.querySelector('meta[property="og:description"]').content=descriptions[lang];
-        try {localStorage.setItem('beibei-language',lang)} catch {}
-        try {const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url)} catch {}
-      }
-      let saved='zh';
-      try {saved=localStorage.getItem('beibei-language')||'zh'} catch {}
-      const requested=new URLSearchParams(location.search).get('lang');
-      setLanguage(requested||saved);
-      document.querySelectorAll('[data-switch]').forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.switch)));
-    })();
-  </script>
+ </div>
+</section>
+<section id="results" aria-labelledby="worklabel">
+ <div class="section-head">
+  <h2 id="worklabel"><span data-l="zh">产品实践</span><span data-l="en" hidden>Work</span></h2>
+ </div>
+ <div class="rail" id="rail"><button class="card mint" aria-haspopup="dialog">
+  <span class="cover"><svg viewBox="0 0 360 178" aria-hidden="true"><use href="#build"/></svg></span>
+  <span class="card-tag"><span data-l="zh">AI 开发平台</span><span data-l="en" hidden>AI development</span></span>
+  <span class="title"><span data-l="zh">小众需求，值得做吗？</span><span data-l="en" hidden>What if just one team needs a tool?</span></span>
+  <span class="summary"><span data-l="zh">业务同学可以自己搭工具，多数轻应用在一周内就有了初版。</span><span data-l="en" hidden>I helped teams build their own apps in plain language. Most had a first version within a week.</span></span>
+  <span class="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M7 6H18V17"/></svg></span>
+ </button>
+ <button class="card sand" aria-haspopup="dialog">
+  <span class="cover"><svg viewBox="0 0 360 178" aria-hidden="true"><use href="#evaluate"/></svg></span>
+  <span class="card-tag"><span data-l="zh">Agent 评测</span><span data-l="en" hidden>Agent evaluation</span></span>
+  <span class="title"><span data-l="zh">九成准确率，能上线吗？</span><span data-l="en" hidden>Is 90% accuracy enough to ship?</span></span>
+  <span class="summary"><span data-l="zh">同一批任务，算不算没做完的那部分，准确率相差二十多个百分点。</span><span data-l="en" hidden>Counting only completed tasks overstated accuracy by more than 20 percentage points.</span></span>
+  <span class="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M7 6H18V17"/></svg></span>
+ </button>
+ <button class="card blue" aria-haspopup="dialog">
+  <span class="cover"><svg viewBox="0 0 360 178" aria-hidden="true"><use href="#protect"/></svg></span>
+  <span class="card-tag"><span data-l="zh">Agent 安全与权限</span><span data-l="en" hidden>Access and permissions</span></span>
+  <span class="title"><span data-l="zh">共享助手，也共享权限吗？</span><span data-l="en" hidden>Does sharing an agent share my permissions?</span></span>
+  <span class="summary"><span data-l="zh">我和十多个平台的产品经理一起划分权限，明确哪些操作须由本人确认。</span><span data-l="en" hidden>I worked across more than ten platforms to decide where agents need human approval.</span></span>
+  <span class="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M7 6H18V17"/></svg></span>
+ </button>
+ <button class="card clay" aria-haspopup="dialog">
+  <span class="cover"><svg viewBox="0 0 360 178" aria-hidden="true"><use href="#model"/></svg></span>
+  <span class="card-tag"><span data-l="zh">机器学习平台</span><span data-l="en" hidden>Machine learning</span></span>
+  <span class="title"><span data-l="zh">模型重训后能直接上线吗？</span><span data-l="en" hidden>Is a retrained model ready to deploy?</span></span>
+  <span class="summary"><span data-l="zh">新旧模型先对比，再分批上线。训练和部署周期缩短了约四成。</span><span data-l="en" hidden>We added model comparisons and staged rollouts. Training and deployment time fell by about 40%.</span></span>
+  <span class="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M7 6H18V17"/></svg></span>
+ </button></div>
+
+</section>
+<section id="experience" aria-labelledby="explabel">
+ <div class="experience-heading"><h2 id="explabel"><span data-l="zh">个人经历</span><span data-l="en" hidden>Experience</span></h2><p><span data-l="zh">工作之外，我喜欢健身和旅行。</span><span data-l="en" hidden>Outside work, I enjoy working out and traveling.</span></p></div>
+ <div class="history">
+  <div class="era">
+    <div class="place"><span data-l="zh">字节跳动</span><span data-l="en" hidden>ByteDance</span></div>
+    <div class="jobs">
+     <div><b><span data-l="zh">AI 平台产品经理</span><span data-l="en" hidden>AI Platform Product Manager</span></b><time>2024.09 — <span data-l="zh">至今</span><span data-l="en" hidden>Present</span></time></div>
+     <div><b><span data-l="zh">电商风控产品经理</span><span data-l="en" hidden>Product Manager, E-commerce Risk</span></b><time>2021.05 — 2024.08</time></div>
+     <div><b><span data-l="zh">商业产品数据科学实习生</span><span data-l="en" hidden>Data Science Intern, Advertising</span></b><time>2020.03 — 2021.02</time></div>
+    </div>
+  </div>
+  <div class="era">
+    <div class="place"><span data-l="zh">同济大学</span><span data-l="en" hidden>Tongji University</span></div>
+    <div class="jobs"><div><b><span data-l="zh">硕士</span><span data-l="en" hidden>Master’s degree</span></b><time>2018.09 — 2021.03</time></div></div>
+  </div>
+  <div class="era">
+    <div class="place"><span data-l="zh">青岛理工大学</span><span data-l="en" hidden>Qingdao University of Technology</span></div>
+    <div class="jobs"><div><b><span data-l="zh">学士</span><span data-l="en" hidden>Bachelor’s degree</span></b><time>2014.09 — 2018.06</time></div></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <button type="button" class="buddy" id="baobao" data-label="pet">
+   <span class="cat-window"><img src="./assets/baobao.webp" alt="" width="1536" height="2288" loading="lazy" decoding="async" draggable="false"></span>
+   <span class="cat-note"><span data-l="zh">这是我的猫：包包</span><span data-l="en" hidden>This is my cat, Baobao</span></span>
+ </button>
+ <small>© 2026 Beibei Qu</small>
+ <div class="contact"><a href="mailto:Beibeiqu@foxmail.com">Beibeiqu@foxmail.com</a>
+ <button id="copy" data-label="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h.5"/></svg></button><span id="feedback" role="status"></span></div>
+ <a href="#main" class="round" data-label="top"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+</footer>
+</div>
+<dialog id="reader" aria-labelledby="story-title">
+ <article>
+ <div class="dialog-head"><span id="category"></span><button class="round" id="close" data-label="close" autofocus><svg viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></svg></button></div>
+ <div class="article-text">
+  <h2 id="story-title"></h2><div id="paragraphs"></div>
+  <p class="takeaway" id="ending"></p>
+  <button id="another"><span><span data-l="zh">下一篇</span><span data-l="en" hidden>Next project</span></span><span id="another-title"></span><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+ </div>
+ </article>
+</dialog>
+<script>(() => {
+ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+ const stories={
+  "zh": [
+    [
+      "AI 开发平台",
+      "小众需求，值得做吗？",
+      "平台负责共用的能力，具体怎么用，留给最熟悉业务的人决定。",
+      [
+        [
+          "哪些需求适合交给业务自己做",
+          "不同团队都要做日常巡检，但关心的数据、查看顺序和通知方式各有不同。如果每种变化都要等平台排期，很多小需求就一直留在表格里。"
+        ],
+        [
+          "我把共用的部分留给平台",
+          "我设计了相互隔离的个人和团队空间，由平台接好模型、数据和常用工具。业务同学可以直接描述想做的事，熟悉开发的人也可以把自己写好的项目放上来。"
+        ],
+        [
+          "从自己用到全组用",
+          "例如，运营同学可以把每天要查的数据放在一张页面里，分享给同事。固定时间要跑的检查，可以交给 Agent 定时执行。长期使用的任务则单独发布，留下版本和执行记录。"
+        ]
+      ]
+    ],
+    [
+      "Agent 评测",
+      "九成准确率，能上线吗？",
+      "团队调整了视频处理流程。上线后，这个 Agent 的准确率稳定在九成以上。",
+      [
+        [
+          "有些任务连答案都没有",
+          "我和评测团队复查一批视频审核任务时，发现有些任务在提取画面时就出了问题。Agent 没看到视频，也就没给出结论。这些任务在最初的统计里被漏掉了。"
+        ],
+        [
+          "答对了也要看依据",
+          "我和评测团队把执行过程和最终结果分开评估。以申诉审核为例，除了核对结论，还要回看 Agent 查了哪些记录、是否漏掉关键证据。恰好猜对的案例也值得单独复查。"
+        ],
+        [
+          "每次更新都能重测",
+          "我设计了自助评测流程，让业务同学用历史案例生成测试题，修改问题和预期答案。新版本发布时可以自动重跑同一批题，对比完成率、人工修改情况、耗时和成本。"
+        ]
+      ]
+    ],
+    [
+      "Agent 安全与权限",
+      "共享助手，也共享权限吗？",
+      "在我设计的方案里，分享工具不会一并分享开发者的个人权限。",
+      [
+        [
+          "能看总数，能不能看明细",
+          "假设一位同事只能看汇总数据，而助手的开发者能看每条记录。我把“能打开工具”和“能查看数据”分开设计。试试用这位同事的身份发起两种查询。"
+        ],
+        [
+          "先确定谁在执行",
+          "我把开发者、使用者和任务执行者分开考虑。个人查询默认使用访问者自己的权限。长期运行的定时任务由团队指定负责人，采用独立的服务账号，降低开发者换岗或离职带来的影响。"
+        ],
+        [
+          "把重要决定留给本人",
+          "我和十多个平台的产品经理一起梳理工具能做什么，按操作风险分级。普通查询可以在批准范围内自动完成，遇到处罚、发布规则等影响较大的操作，方案要求核验本人权限，再由本人确认。"
+        ]
+      ]
+    ],
+    [
+      "机器学习平台",
+      "模型重训后能直接上线吗？",
+      "训练成功只是第一步。新版本能否上线，还要看实际表现和运行条件。",
+      [
+        [
+          "业务同学也能验证自己的想法",
+          "在内容识别平台上，我负责图片、视频和文本内容库，以及小样本学习平台。业务同学可以整理一小批样本，训练模型，再看哪些内容容易被误判、哪些会被漏掉。"
+        ],
+        [
+          "重训和上线分开决定",
+          "以前行为模型重新训练后就直接全量上线。我推动团队保留每个版本，先用同一批样本比较新旧效果，检查运行资源，再让小部分业务试用，验证后逐步扩大范围。"
+        ],
+        [
+          "同时看效率和稳定性",
+          "我和研发一起改造了训练流程。模型训练成功率从约一半提高到九成以上，训练和部署周期缩短了约四成。"
+        ]
+      ]
+    ]
+  ],
+  "en": [
+    [
+      "AI development",
+      "What if just one team needs a tool?",
+      "The platform handles the common groundwork. Each team can tailor the rest to the way it works.",
+      [
+        [
+          "Where self-service helps",
+          "Every operations team runs daily checks, but the data, the order of checks and the alerts vary. If every small change needs a spot on the platform roadmap, many useful ideas never make it out of a spreadsheet."
+        ],
+        [
+          "What the platform handles",
+          "I designed separate personal and shared workspaces with models, data and tools already connected. People can describe what they need in plain language or bring in a project they have already built."
+        ],
+        [
+          "From one person to a team",
+          "An analyst can put the numbers they check each morning on a page for colleagues. An agent can run recurring checks on a schedule. For long-running tasks, a separate deployment keeps track of versions and individual runs."
+        ]
+      ]
+    ],
+    [
+      "Agent evaluation",
+      "Is 90% accuracy enough to ship?",
+      "After the team reworked video processing, accuracy in production held above 90%.",
+      [
+        [
+          "The missing answers",
+          "When we reviewed a batch of video checks, we found that some tasks had failed during frame extraction. The agent never saw the video or returned a verdict, so those tasks had been left out of the original score."
+        ],
+        [
+          "Check the evidence, too",
+          "I worked with the evaluation team to assess an agent’s actions separately from its answer. In an appeal review, we replay the records the agent consulted and look for missing evidence. Even a correct verdict deserves a second look if the evidence was incomplete."
+        ],
+        [
+          "A repeatable test",
+          "I designed a self-service workflow for teams to generate tests from past cases, then refine the questions and expected answers. Teams can rerun the same tests at release time to compare completion, human edits, time and cost."
+        ]
+      ]
+    ],
+    [
+      "Access and permissions",
+      "Does sharing an agent share my permissions?",
+      "In my design, sharing the tool keeps the creator’s personal access private.",
+      [
+        [
+          "Totals and individual records",
+          "A colleague can see totals, while the person who built the assistant can open individual records. I separated access to a tool from access to the data it retrieves. Try these two requests as the colleague."
+        ],
+        [
+          "Whose account runs the task?",
+          "I distinguished the builder, the user and the account running the task. Queries use the visitor’s permissions by default. For scheduled tasks, I designed team-owned service accounts so a change of personnel need not interrupt the service."
+        ],
+        [
+          "When a person must confirm",
+          "I worked with product managers across more than ten platforms to classify actions by risk. Queries can run within approved limits. For consequential actions such as issuing a penalty or publishing a rule, my design requires a permissions check and explicit confirmation."
+        ]
+      ]
+    ],
+    [
+      "Machine learning",
+      "Is a retrained model ready to deploy?",
+      "Successful training is the first step. What matters next is how a model performs under real conditions.",
+      [
+        [
+          "Helping teams test an idea",
+          "I managed image, video and text libraries and developed a platform for training classifiers on small sets of labeled examples. Teams could see what their model missed and where it flagged the wrong content."
+        ],
+        [
+          "Separate retraining from release",
+          "A newly trained behavioral model once went straight to all users. I worked with engineering to keep previous versions, compare predictions, check resources and test with a small group before expanding a rollout."
+        ],
+        [
+          "Speed and reliability",
+          "We redesigned the training workflow together. Successful training runs rose from roughly half to more than 90%, and training and deployment time fell by about 40%."
+        ]
+      ]
+    ]
+  ]
+};
+ const locale={
+  zh:{title:'曲贝贝 · AI 平台产品经理',desc:'曲贝贝的个人主页。常居上海，做企业 Agent 和机器学习平台，关注轻应用开发、Agent 评测与权限设计。',email:'发邮件给曲贝贝',copy:'复制邮箱地址',top:'回到顶部',pet:'这是我的猫：包包，和包包互动',close:'关闭',copied:'已复制邮箱地址',who:'曲贝贝'},
+  en:{title:'Beibei Qu · AI Platform Product Manager',desc:'Beibei Qu builds enterprise AI tools in Shanghai, with a focus on agent evaluation, permissions and machine learning platforms.',email:'Email Beibei',copy:'Copy email address',top:'Back to top',pet:'This is my cat, Baobao. Play with Baobao',close:'Close',copied:'Email address copied',who:'Beibei Qu'}
+ };
+ const rail=$('#rail'),cards=$$('.card'),reader=$('#reader');
+ let lang='zh',currentCase=0,timer;
+ const behavior=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth';
+ function setLang(value,persist){
+  lang=value==='en'?'en':'zh';
+  const l=locale[lang];
+  document.documentElement.lang=lang==='zh'?'zh-CN':'en';
+  document.title=l.title;
+  $('meta[name=description]').content=l.desc;
+  $('meta[property="og:description"]').content=l.desc;
+  $('meta[property="og:title"]').content=l.title;
+  $('.portrait img').alt=l.who;
+  $$('[data-l]').forEach(node=>node.hidden=node.dataset.l!==lang);
+  $$('[data-switch]').forEach(node=>node.setAttribute('aria-pressed',String(node.dataset.switch===lang)));
+  $$('[data-label]').forEach(node=>{const label=l[node.dataset.label];node.setAttribute('aria-label',label);if(node.dataset.label!=='pet')node.title=label});
+  $('#feedback').textContent='';
+  if(persist){
+   try{localStorage.setItem('beibei-language',lang)}catch{}
+   try{const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url)}catch{}
+  }
+  rest();
+ }
+ rail.addEventListener('keydown',e=>{
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+     const index=cards.indexOf(e.target)+(e.key==='ArrowRight'?1:-1);
+     if(cards[index]){e.preventDefault();cards[index].focus({preventScroll:true});cards[index].scrollIntoView({block:'nearest',inline:'nearest',behavior:behavior()})}
+   }
+ });
+
+ const examples={
+  "zh": {
+    "1": [
+      [
+        "只看已完成",
+        "超过九成",
+        "只统计给出了审核结论的任务。"
+      ],
+      [
+        "看全部任务",
+        "约七成",
+        "把没能完成的任务也算进去，才能看到每次请求得到正确结论的概率。"
+      ]
+    ],
+    "2": [
+      [
+        "查询账号总数",
+        "允许",
+        "你有权查看汇总数据，可以看到账号总数。"
+      ],
+      [
+        "查看账号明细",
+        "不允许",
+        "你没有明细权限，助手不能借用开发者的权限替你查询。"
+      ]
+    ]
+  },
+  "en": {
+    "1": [
+      [
+        "Completed tasks",
+        "Over 90%",
+        "Only tasks that returned a verdict count toward this score."
+      ],
+      [
+        "All tasks",
+        "About 70%",
+        "Count unfinished tasks too to see how often a request gets a correct answer."
+      ]
+    ],
+    "2": [
+      [
+        "Get total",
+        "Allowed",
+        "You can see aggregate data, including the total number of accounts."
+      ],
+      [
+        "Get details",
+        "Denied",
+        "You cannot access individual records. The agent cannot use the developer’s access on your behalf."
+      ]
+    ]
+  }
+};
+ function example(index){
+   const options=examples[lang][index];
+   const box=document.createElement('div');box.className='example';
+   const group=document.createElement('div'),result=document.createElement('div');
+   result.setAttribute('aria-live','polite');
+   const value=document.createElement('b'),detail=document.createElement('span');
+   result.append(value,detail);box.append(group,result);
+   function select(id){
+      value.textContent=options[id][1];detail.textContent=options[id][2];
+      Array.from(group.children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===id)));
+   }
+   options.forEach(([name],i)=>{
+     const opt=document.createElement('button');opt.textContent=name;opt.onclick=()=>select(i);group.append(opt);
+   });
+   select(0);return box;
+ }
+ function show(index){
+    currentCase=index;
+    const [tag,title,ending,parts]=stories[lang][index];
+    $('#category').textContent='0'+(index+1)+'   /   '+tag;
+    $('#story-title').textContent=title;
+    const content=$('#paragraphs');
+    content.replaceChildren();
+    for(const [question,answer] of parts){
+      const h=document.createElement('h3'),p=document.createElement('p');
+      h.textContent=question;p.textContent=answer;content.append(h,p);
+      if(content.childElementCount===2 && examples[lang][index])content.append(example(index));
+    }
+    $('#ending').textContent=ending;
+    $('#another-title').textContent=stories[lang][(index+1)%cards.length][0];
+    reader.className=cards[index].classList[1];
+    if(!reader.open)reader.showModal();
+    reader.scrollTop=0;
+    $('#close').focus({preventScroll:true});
+ }
+ cards.forEach((card,index)=>card.onclick=()=>show(index));
+ $('#another').onclick=()=>show((currentCase+1)%cards.length);
+ $('#close').onclick=()=>reader.close();
+ reader.addEventListener('click',e=>{if(e.target===reader)reader.close()});
+ $('#copy').onclick=async()=>{
+   const address=$('.contact a').textContent;let ok=false;
+   try{await navigator.clipboard.writeText(address);ok=true}
+   catch{const input=document.createElement('textarea');input.style.cssText='position:fixed;opacity:0;top:0';input.value=address;document.body.append(input);input.select();try{ok=document.execCommand('copy')}catch{}input.remove();$('#copy').focus({preventScroll:true})}
+   $('#feedback').textContent=ok?locale[lang].copied:address;
+   clearTimeout(timer);timer=setTimeout(()=>$('#feedback').textContent='',2300);
+ };
+ // Original 192 × 208 Baobao frames. Each pair is [frame, duration in ms].
+ const cat=$('#baobao'),fur=$('.cat-window img');
+ const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+ const gestures={
+   wave:{row:3,still:2,steps:[[0,150],[1,220],[2,410],[3,230],[2,370],[3,220],[0,180]]},
+   nuzzle:{row:4,still:1,steps:[[0,280],[1,500],[2,440],[1,480],[2,460],[3,330],[4,310]]},
+   fish:{row:7,still:3,steps:[[0,270],[1,220],[2,220],[3,260],[4,240],[1,220],[2,200],[3,260],[4,230],[5,370]]}
+ };
+ let catTimer,visible=false,previous,remaining=[];
+ function pose(row,frame){
+   fur.style.transform='translate3d('+(-100*frame/8)+'%,'+(-100*row/11)+'%,0)';
+ }
+ function rest(){
+   clearTimeout(catTimer);
+   delete cat.dataset.action;
+   pose(0,0);
+   if(visible&&!document.hidden&&!quiet.matches){
+     catTimer=setTimeout(()=>{
+       pose(0,1);
+       catTimer=setTimeout(()=>{pose(0,2);catTimer=setTimeout(rest,195)},125);
+     },4800+Math.random()*3200);
+   }
+ }
+ // Random order, with no consecutive repeats even at the start of a new round.
+ function choose(){
+   if(!remaining.length)remaining=Object.keys(gestures);
+   const choices=remaining.filter(key=>key!==previous);
+   previous=choices[Math.floor(Math.random()*choices.length)];
+   remaining.splice(remaining.indexOf(previous),1);
+   return previous;
+ }
+ function play(){
+   clearTimeout(catTimer);
+   const name=choose();
+   const {row,still,steps}=gestures[name];
+   cat.dataset.action=name;
+   if(quiet.matches){
+     pose(row,still);
+     catTimer=setTimeout(rest,1800);
+     return;
+   }
+   function advance(i){
+     if(i===steps.length){rest();return}
+     const [frame,ms]=steps[i];
+     pose(row,frame);
+     catTimer=setTimeout(()=>advance(i+1),ms);
+   }
+   advance(0);
+ }
+ cat.addEventListener('pointerenter',e=>{
+   if(e.pointerType==='mouse'||(e.pointerType==='pen'&&!e.buttons))play();
+ });
+ cat.addEventListener('click',e=>{
+   if(e.pointerType!=='mouse'||!cat.dataset.action||e.detail===0)play();
+ });
+ new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting;
+   if(!cat.dataset.action)rest();
+ }).observe(cat);
+ document.addEventListener('visibilitychange',rest);
+ quiet.addEventListener('change',rest);
+ let saved='zh';try{saved=localStorage.getItem('beibei-language')||'zh'}catch{}
+ setLang(new URL(location.href).searchParams.get('lang')||saved,false);
+ $$('[data-switch]').forEach(el=>el.onclick=()=>setLang(el.dataset.switch,true));
+})();</script>
 </body>
 </html>
