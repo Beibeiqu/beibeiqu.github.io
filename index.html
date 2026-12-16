@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="./assets/baobao-still.webp" as="image" fetchpriority="high">
 <title>曲贝贝 · AI 平台产品经理</title>
 <meta name="description" content="曲贝贝的个人主页。常居上海，做企业 Agent 和机器学习平台，关注轻应用开发、Agent 评测与权限设计。">
 <meta property="og:title" content="曲贝贝 · AI 平台产品经理">
@@ -141,7 +142,8 @@ dialog::backdrop{background:#0e211c73;backdrop-filter:blur(4px)}
 }
 .buddy{position:absolute;display:flex;align-items:center;bottom:calc(100% - 3px);left:0;width:max-content;max-width:100%;height:129px;justify-content:flex-start}
 .cat-window{display:block;position:relative;width:119px;aspect-ratio:192/208;overflow:hidden;flex:none;user-select:none;pointer-events:none;isolation:isolate}
-.cat-window img{position:absolute;left:0;top:0;width:800%;height:1100%;max-width:none;transform-origin:0 0}
+.cat-window img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none}
+.cat-window .cat-moves{width:600%;height:300%}
 .cat-note{position:relative;white-space:nowrap;margin-left:-6px;transform:translateY(-16px) rotate(-4deg);font:500 16px/1.6 "Kaiti SC","STKaiti",var(--song);color:var(--ink);transition:transform .2s}
 .cat-note:after{position:absolute;content:"";width:23px;height:12px;top:108%;left:-8px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;border-bottom-right-radius:95%;opacity:.7;transform:rotate(-10deg)}
 .buddy[data-action] .cat-note{transform:translateY(-19px) rotate(-3deg)}
@@ -476,7 +478,10 @@ dialog::backdrop{background:#0e211c73;backdrop-filter:blur(4px)}
 </main>
 <footer>
  <button type="button" class="buddy" id="baobao" data-label="pet">
-   <span class="cat-window"><img src="./assets/baobao.webp" alt="" width="1536" height="2288" loading="lazy" decoding="async" draggable="false"></span>
+   <span class="cat-window">
+     <img src="./assets/baobao-still.webp" alt="" width="192" height="208" fetchpriority="high" draggable="false">
+     <img class="cat-moves" alt="" width="1152" height="624" fetchpriority="low" decoding="async" draggable="false" hidden>
+   </span>
    <span class="cat-note"><span data-l="zh">这是我的猫：包包</span><span data-l="en" hidden>This is my cat, Baobao</span></span>
  </button>
  <small>© 2026 Beibei Qu</small>
@@ -788,26 +793,42 @@ dialog::backdrop{background:#0e211c73;backdrop-filter:blur(4px)}
    $('#feedback').textContent=ok?locale[lang].copied:address;
    clearTimeout(timer);timer=setTimeout(()=>$('#feedback').textContent='',2300);
  };
- // Original 192 × 208 Baobao frames. Each pair is [frame, duration in ms].
- const cat=$('#baobao'),fur=$('.cat-window img');
+ // 6 × 3 sheet, 192 × 208 per frame. The last two cells of the wave row are blinks.
+ const cat=$('#baobao'),poster=$('.cat-window img'),fur=$('.cat-moves');
  const quiet=matchMedia('(prefers-reduced-motion: reduce)');
  const gestures={
-   wave:{row:3,still:2,steps:[[0,150],[1,220],[2,410],[3,230],[2,370],[3,220],[0,180]]},
-   nuzzle:{row:4,still:1,steps:[[0,280],[1,500],[2,440],[1,480],[2,460],[3,330],[4,310]]},
-   fish:{row:7,still:3,steps:[[0,270],[1,220],[2,220],[3,260],[4,240],[1,220],[2,200],[3,260],[4,230],[5,370]]}
+   wave:{row:0,still:2,steps:[[0,150],[1,220],[2,410],[3,230],[2,370],[3,220],[0,180]]},
+   nuzzle:{row:1,still:1,steps:[[0,280],[1,500],[2,440],[1,480],[2,460],[3,330],[4,310]]},
+   fish:{row:2,still:3,steps:[[0,270],[1,220],[2,220],[3,260],[4,240],[1,220],[2,200],[3,260],[4,230],[5,370]]}
  };
- let catTimer,visible=false,previous,remaining=[];
+ let catTimer,visible=false,ready=false,previous,remaining=[];
+ async function loadMoves(){
+   if(fur.hasAttribute('src'))return;
+   fur.src='./assets/baobao-moves.webp';
+   try{await fur.decode()}
+   catch{
+     fur.removeAttribute('src');
+     rest();
+     return;
+   }
+   ready=true;
+   if(cat.dataset.action==='waiting'&&!document.hidden)play();
+   else rest();
+ }
  function pose(row,frame){
-   fur.style.transform='translate3d('+(-100*frame/8)+'%,'+(-100*row/11)+'%,0)';
+   fur.style.transform='translate3d('+(-100*frame/6)+'%,'+(-100*row/3)+'%,0)';
+   fur.hidden=false;
+   poster.hidden=true;
  }
  function rest(){
    clearTimeout(catTimer);
    delete cat.dataset.action;
-   pose(0,0);
-   if(visible&&!document.hidden&&!quiet.matches){
+   poster.hidden=false;
+   fur.hidden=true;
+   if(ready&&visible&&!document.hidden&&!quiet.matches){
      catTimer=setTimeout(()=>{
-       pose(0,1);
-       catTimer=setTimeout(()=>{pose(0,2);catTimer=setTimeout(rest,195)},125);
+       pose(0,4);
+       catTimer=setTimeout(()=>{pose(0,5);catTimer=setTimeout(rest,195)},125);
      },4800+Math.random()*3200);
    }
  }
@@ -821,6 +842,11 @@ dialog::backdrop{background:#0e211c73;backdrop-filter:blur(4px)}
  }
  function play(){
    clearTimeout(catTimer);
+   if(!ready){
+     cat.dataset.action='waiting';
+     loadMoves();
+     return;
+   }
    const name=choose();
    const {row,still,steps}=gestures[name];
    cat.dataset.action=name;
@@ -843,9 +869,11 @@ dialog::backdrop{background:#0e211c73;backdrop-filter:blur(4px)}
  cat.addEventListener('click',e=>{
    if(e.pointerType!=='mouse'||!cat.dataset.action||e.detail===0)play();
  });
+ // Keep the first paint independent of the animation, even on a slow connection.
+ if(!navigator.connection?.saveData)window.addEventListener('load',loadMoves,{once:true});
  new IntersectionObserver(([entry])=>{
    visible=entry.isIntersecting;
-   if(!cat.dataset.action)rest();
+   if(!visible||!cat.dataset.action)rest();
  }).observe(cat);
  document.addEventListener('visibilitychange',rest);
  quiet.addEventListener('change',rest);
